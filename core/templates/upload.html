@@ -1,0 +1,106 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузить документ</title>
+    <!-- Подключение Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .main-header {
+            text-align: center;
+            margin-top: 50px;
+            color: #6c63ff;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .btn-custom {
+            background-color: #6c63ff;
+            color: #fff;
+            width: 100%;
+        }
+        .btn-custom:hover {
+            background-color: #5848c2;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <h1 class="main-header">Загрузить документ</h1>
+
+        <!-- Сообщения -->
+        {% if message %}
+            <div class="alert alert-success text-center">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <!-- Форма загрузки -->
+        <div class="form-container">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="id_title" class="form-label">Название документа:</label>
+                    {{ form.title|addclass:"form-control" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_file" class="form-label">Выберите файл:</label>
+                    {{ form.file|addclass:"form-control" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_printer" class="form-label">Выберите принтер:</label>
+                    {{ form.printer|addclass:"form-control" }}
+                </div>
+
+                <button type="submit" class="btn btn-custom">Загрузить</button>
+            </form>
+        </div>
+
+        <!-- Статус принтера -->
+        {% if printer_status %}
+            <div class="alert alert-info text-center mt-3">
+                Осталось бумаги: {{ printer_status.paper_amount }} листов.
+            </div>
+        {% endif %}
+
+        <!-- Ошибки формы -->
+        {% if form.errors %}
+            <div class="alert alert-danger mt-3">
+                <ul>
+                    {% for field, errors in form.errors.items %}
+                        <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>&copy; 2024 ONLYNE PRINTER. Все права защищены.</p>
+    </footer>
+
+    <!-- Подключение Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
